@@ -5,10 +5,8 @@ services:
     image: tailscale/tailscale:latest
     container_name: ts-authkey-test
     hostname: authkey-test
-    environment:
-      - TS_AUTHKEY=tskey-auth-kV7bYL6CNTRL-GXXhAHWhHXAVTcumJyyxXAc2cyjxQ3QkD
-      - TS_STATE_DIR=/var/lib/tailscale
-      - TS_USERSPACE=false
+    env_file:
+      - .env
     volumes:
       - ${PWD}/ts-authkey-test/state:/var/lib/tailscale
     devices:
